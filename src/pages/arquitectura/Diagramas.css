@@ -1,0 +1,57 @@
+.padre {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  text-align: center;
+  padding: 10px;
+}
+
+.header,
+.article,
+.izquierda,
+.derecha,
+.footer {
+  flex-grow: 1;
+  flex-basis: 100%;
+  padding: 10px;
+}
+
+@media all and (min-width: 600px) {
+  .aside {
+    flex: 1 1 auto;
+  }
+}
+
+@media all and (min-width: 800px) {
+  .article {
+    flex: 2 0;
+  }
+  .izquierda {
+    order: 1;
+  }
+  .article {
+    order: 2;
+  }
+  .derecha {
+    order: 3;
+  }
+  .footer {
+    order: 4;
+  }
+}
+
+.header {
+  background: #141414;
+}
+.article {
+  background: white;
+}
+.izquierda {
+  background: #c06c84;
+}
+.derecha {
+  background: #f8b195;
+}
+.footer {
+  background: #0b0b0b;
+}

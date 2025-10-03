@@ -1,0 +1,186 @@
+/* Sidebar.css (Modificación CLAVE para el Scroll) */
+
+.sidebar {
+  /* --- Propiedades Fijas --- */
+  /* ⬅️ CAMBIO: Usar altura fija (100vh) */
+  height: 100vh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background-color: #0a0a0a;
+  border-right: 1px solid #ccc;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+
+  /* Esto ya lo tenías, asegura el espacio para tu Navbar */
+  padding-top: 70px;
+
+  /* --- Transición y Ocultación CLAVE --- */
+  transition: width 0.3s ease-in-out;
+  overflow-x: hidden;
+
+  /* ⬅️ CLAVE: Esto hará que aparezca el scroll si el contenido se desborda */
+  overflow-y: auto;
+}
+
+/* 1. ESTADO EXPANDIDO (Ancho normal) */
+.sidebar.expanded {
+  width: 240px; /* Ancho completo */
+}
+
+/* 2. ESTADO COLAPSADO (Solo para iconos) */
+.sidebar.collapsed {
+  width: 70px; /* Ancho reducido */
+}
+
+/* Estilos de la lista */
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Estilos para los enlaces */
+.sidebar ul li a {
+  display: flex; /* ⬅️ CLAVE: Para alinear el "ícono" y el texto */
+  align-items: center;
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  white-space: nowrap; /* ⬅️ Evita que el texto se rompa */
+  transition: background-color 0.3s;
+}
+
+/* Estilos para el "ícono" (la primera letra) */
+.sidebar-icon {
+  font-size: 20px;
+  min-width: 38px; /* ⬅️ Espacio fijo para el ícono */
+  text-align: Left;
+  font-weight: bold;
+}
+
+/* Estilos para el texto */
+.sidebar-text {
+  margin-left: 10px;
+}
+
+.sidebar ul li a:hover {
+  background-color: #ddd;
+  color: #000;
+}
+
+/* Sidebar.css (AÑADIR ESTILOS DE ACORDEÓN) */
+
+/* Asegura que el texto y el toggle button se alineen */
+.link-wrapper.has-dropdown {
+  display: flex;
+  justify-content: space-between; /* Texto a la izquierda, botón a la derecha */
+  align-items: center;
+  width: 100%; /* Ocupa el ancho completo del item */
+}
+
+/* El enlace debe ser flexible para que el texto y el icono se separen */
+.sidebar ul li a.sidebar-link {
+  flex-grow: 1; /* Permite que el enlace ocupe todo el espacio disponible */
+  display: flex;
+  align-items: center;
+  /* Remover padding y background para que solo se aplique al link-wrapper */
+  padding: 10px;
+  background: none;
+}
+
+/* El estilo de fondo al pasar el mouse ahora se aplica al contenedor para incluir el toggle button */
+.sidebar-item .link-wrapper:hover {
+  background-color: #ddd;
+}
+.sidebar-item .link-wrapper:hover .sidebar-link {
+  color: #000;
+}
+
+/* Estilo del botón de flecha (Toggle Button) */
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 11px 16px;
+  transition: transform 0.2s;
+  line-height: 1; /* Para centrar la flecha verticalmente */
+}
+
+/* Estilo del submenú */
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #080808; /* Un color ligeramente diferente para indicar subnivel */
+  border-left: 3px solid #ccc;
+}
+
+/* Ajuste de estilo para los elementos del submenú */
+.submenu .sidebar-item .link-wrapper {
+  padding-left: 40px; /* Sangría para el submenú */
+}
+
+/* Estilo para los elementos del tercer nivel (Vista 1-5) */
+.sidebar-item.level-2 .link-wrapper {
+  padding-left: 40px; /* Doble sangría para el tercer nivel */
+}
+
+/* Para navegadores WebKit (Chrome, Safari) */
+.sidebar::-webkit-scrollbar {
+  width: 8px; /* Ancho de la barra */
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent; /* Fondo transparente o muy oscuro */
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  /* Color de la "manija" del scroll */
+  background: #444;
+
+  /* Hace que se vea redondeada */
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #666; /* Un color ligeramente más claro al pasar el mouse */
+}
+
+/* Si el sidebar está colapsado, oculta todos los submenús (ul con la clase submenu) */
+.sidebar.collapsed .submenu {
+  display: none !important;
+}
+
+/* Oculta los botones de despliegue (flechas) cuando está colapsado */
+.sidebar.collapsed .submenu,
+.sidebar.collapsed .dropdown-toggle {
+  display: none !important;
+}
+
+/* Para navegadores WebKit (Chrome, Safari, Edge) */
+.sidebar::-webkit-scrollbar {
+  width: 8px; /* Ancho discreto */
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #444; /* Gris oscuro para combinar con tu fondo negro */
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Para navegadores Firefox */
+.sidebar {
+  scrollbar-width: thin; /* Hace el scroll más delgado */
+  scrollbar-color: #444 transparent; /* Color del thumb y del track */
+}

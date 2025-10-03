@@ -1,0 +1,146 @@
+nav {
+  /* --- POSICIONAMIENTO CLAVE --- */
+  position: fixed; /* ⬅️ CLAVE: Fija la barra en la pantalla */
+  top: 0; /* Fija al borde superior */
+  left: 0; /* Fija al borde izquierdo */
+  width: 100%; /* ⬅️ CLAVE: Asegura que ocupe todo el ancho */
+  height: 60px; /* ⬅️ AÑADIDO: Altura definida para usar en padding-top del Sidebar */
+  z-index: 200; /* ⬅️ CLAVE: Mayor que el Sidebar (100) para estar encima */
+
+  /* --- Estilos Existentes --- */
+  background: #000000;
+  padding: 10px;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between; /* Logo izquierda, links derecha */
+}
+
+nav .logo {
+  /* Eliminamos el texto y nos enfocamos en el contenedor de la imagen */
+  font-size: 0;
+  /* El tamaño del contenedor determinará el tamaño de la imagen */
+  height: 40px; /* Altura máxima del logo, alineada con la altura de la nav (60px) */
+  width: 120px; /* Ancho moderado para el logo */
+
+  /* Asegura que la imagen esté centrada en el espacio, si es necesario */
+  display: flex;
+  align-items: center;
+}
+
+nav .logo img {
+  /* ⬅️ CLAVE: Forzamos el ajuste al tamaño de su contenedor (.logo) */
+  height: 100%; /* Ajusta la altura al 100% del contenedor (40px) */
+  width: auto; /* Permite que el ancho se ajuste proporcionalmente */
+
+  /* Pequeño margen para separarlo del botón de menú */
+  margin-right: 15px;
+
+  /* Si la imagen tiene un fondo blanco o cuadrado, estos ajustes pueden ayudar */
+  border-radius: 5px; /* Bordes ligeramente redondeados */
+}
+
+.search-form {
+  /* Eliminamos el borde del form que duplica el borde del input */
+  display: flex;
+  gap: 0; /* Juntamos input y botón */
+  border: none; /* Quitamos el borde externo que tenías */
+  border-radius: 0;
+  padding: 0;
+
+  /* Centrar el formulario dentro del Navbar */
+  align-items: center;
+  flex-grow: 0.5; /* Ocupa más espacio, centrándose mejor */
+  max-width: 400px; /* Ancho máximo para que no sea demasiado grande */
+  margin: 0 20px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav li a {
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+nav li a:hover {
+  color: #cccccc; /* 👈 Color más claro al pasar mouse */
+  text-decoration: underline; /* 👈 Subrayado al hover */
+}
+
+nav input[type="text"] {
+  /* Estilizado del Input */
+  padding: 8px 12px;
+  border: 2px solid #333; /* Borde oscuro para contraste suave */
+  border-right: none; /* Quitamos el borde derecho para unirlo al botón */
+  border-top-left-radius: 20px; /* Borde redondeado a la izquierda */
+  border-bottom-left-radius: 20px;
+  background-color: #1a1a1a; /* Fondo muy oscuro, casi negro */
+  color: #fff; /* Texto blanco */
+  width: 100%; /* Ocupa todo el espacio disponible en el search-form */
+  transition: border-color 0.3s;
+}
+
+nav input[type="text"]::placeholder {
+  color: #888; /* Placeholder gris suave */
+}
+
+nav input[type="text"]:focus {
+  border-color: #007bff; /* Borde azul brillante al enfocarse */
+  outline: none; /* Quitamos el outline predeterminado del navegador */
+}
+
+.search-form button[type="submit"] {
+  /* Estilizado del Botón de Búsqueda (Lupa) */
+  background: #007bff; /* Fondo azul */
+  color: white;
+  border: 2px solid #007bff; /* Borde del mismo color para un look unido */
+  padding: 8px 15px;
+  cursor: pointer;
+  border-top-right-radius: 20px; /* Borde redondeado a la derecha */
+  border-bottom-right-radius: 20px;
+  font-size: 16px;
+  margin-left: -1px; /* Para que se superponga ligeramente con el input y se vea unido */
+}
+
+/* .search-form {
+  display: flex;
+  gap: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 5px;
+} */
+
+/* Navbar.css (AÑADIR ESTILOS) */
+
+.navbar-left-section {
+  display: flex; /* Para alinear el botón y el logo horizontalmente */
+  align-items: center;
+  gap: 15px; /* Espacio entre el botón y el logo */
+}
+
+.menu-toggle-button {
+  background: none;
+  border: none;
+  font-size: 28px; /* Tamaño visible */
+  cursor: pointer;
+  color: white; /* Color blanco para que se vea en el fondo negro */
+  /* Padding para que tenga un área de clic cómoda */
+  padding: 0 10px;
+  transition: opacity 0.2s; /* Efecto suave al pasar el mouse */
+}
+
+.menu-toggle-button:hover {
+  opacity: 0.8;
+}

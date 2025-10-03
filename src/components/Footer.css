@@ -1,0 +1,111 @@
+/* ******* EN TU ARCHIVO Footer.css ******* */
+
+.main-footer {
+  /* Fondo oscuro similar al navbar */
+  background-color: #1a1a1a;
+  color: #fff;
+  padding-top: 25px; /* Más espacio arriba */
+  padding-bottom: 10px; /* Menos espacio abajo por el copyright */
+  border-top: 1px solid #333;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-content {
+  /* Usamos Flexbox para distribuir la info y las descargas */
+  display: flex;
+  justify-content: space-around; /* Espacio entre las columnas */
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto 20px auto; /* 20px de margen inferior */
+  padding: 0 20px;
+}
+
+/* Estilos de las cabeceras de sección */
+.footer-info h3,
+.footer-downloads h3 {
+  color: #007bff; /* Título azul para destacar */
+  font-size: 1.2rem;
+  margin-top: 0;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 5px;
+}
+
+/* Estilos para el texto de información */
+.footer-info p {
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+/* Estilos de la sección de descargas */
+.footer-downloads ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-downloads a {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+
+.footer-downloads a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Estilos de la sección de Copyright */
+.footer-copyright {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+.footer-copyright p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+/* ******* EN TU ARCHIVO Footer.css ******* */
+
+/* 1. Contenedor principal de los documentos: USAR FLEXBOX para la fila */
+.document-list {
+  display: flex;
+  justify-content: flex-start; /* Opcional: Centrar, si quieres que estén en el medio */
+  gap: 30px; /* Espacio horizontal entre cada documento */
+  margin-top: 15px;
+}
+
+/* 2. Estilo de cada enlace/documento */
+.document-link {
+  display: flex; /* Hacemos que el enlace sea un flex container */
+  flex-direction: column; /* Apila el ícono y el nombre (verticalmente) */
+  align-items: center; /* Centra el ícono y el texto */
+  text-decoration: none; /* Quitamos el subrayado */
+  color: #ccc; /* Color del texto */
+  max-width: 100px; /* Limita el ancho para que el nombre no sea muy largo */
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.document-link:hover {
+  color: #fff;
+}
+
+/* 3. Estilo del Ícono */
+.document-icon {
+  font-size: 40px; /* Tamaño del ícono */
+  color: #007bff; /* Color azul para destacar el PDF */
+  margin-bottom: 5px; /* Espacio entre el ícono y el texto */
+}
+
+/* 4. Estilo del nombre del archivo */
+.document-link p {
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.2;
+}

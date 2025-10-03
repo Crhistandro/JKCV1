@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Courler New", Courier, monospace;
+  scroll-behavior: smooth;
+  justify-content: space-between; /* 👈 Logo izquierda, links derecha */
+}
+
+/* ver que significa y como funciona esto */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Courler New", Courier, monospace;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* main div {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+} */
+
+.app-main-content {
+  padding-top: 60px; /* Altura de tu Navbar. AJUSTA si es diferente. */
+  min-height: 100vh;
+}
+
+/* 2. Clase de Ancho Completo (Login): Asegura que el Login ocupe el 100% */
+.content-full-width {
+  margin-left: 0 !important;
+  padding: 20px;
+}
+
+/* 3. CLASE BASE para el Contenido (Sólo cuando el Sidebar está presente) */
+.content-with-sidebar {
+  padding: 20px;
+  transition: margin-left 0.3s ease-in-out; /* Para la animación suave */
+}
+
+/* 4. MARGEN para Sidebar EXPANDIDO */
+.content-with-sidebar.expanded {
+  margin-left: 240px;
+}
+
+/* 5. MARGEN para Sidebar COLAPSADO */
+.content-with-sidebar.collapsed {
+  margin-left: 70px;
+}
